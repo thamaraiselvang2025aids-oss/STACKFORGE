@@ -5,6 +5,7 @@ import RegisterPage from './pages/RegisterPage';
 import DashboardPage from './pages/DashboardPage';
 import BuilderPage from './pages/BuilderPage';
 import ArchitecturePage from './pages/ArchitecturePage';
+import AppPreviewPage from './pages/AppPreviewPage';
 import PreviewPage from './pages/PreviewPage';
 import ExportPage from './pages/ExportPage';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -37,6 +38,14 @@ export default function App() {
           element={
             <ProtectedRoute>
               <ArchitecturePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/app-preview"
+          element={
+            <ProtectedRoute>
+              <AppPreviewPage />
             </ProtectedRoute>
           }
         />

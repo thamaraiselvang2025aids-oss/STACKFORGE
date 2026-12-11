@@ -6,6 +6,7 @@ import {
   GitBranch,
   Code2,
   Download,
+  Eye,
   LogOut,
   Menu,
   X,
@@ -16,6 +17,7 @@ const navItems = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/builder', label: 'Project Builder', icon: Wrench },
   { to: '/architecture', label: 'Architecture', icon: GitBranch },
+  { to: '/app-preview', label: 'App Preview', icon: Eye },
   { to: '/preview', label: 'Code Preview', icon: Code2 },
   { to: '/export', label: 'Export ZIP', icon: Download },
 ];

@@ -1,3 +1,4 @@
+
 export function generateClientFiles(cfg) {
   const files = [];
   const c = cfg.clientDir;
