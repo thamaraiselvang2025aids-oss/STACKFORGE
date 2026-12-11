@@ -83,7 +83,7 @@ export default function BuilderPage() {
           </div>
         )}
 
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-6 space-y-5">
+        <div className="glass-card rounded-xl p-6 space-y-5">
           {step === 0 && (
             <div className="space-y-4">
               <div>

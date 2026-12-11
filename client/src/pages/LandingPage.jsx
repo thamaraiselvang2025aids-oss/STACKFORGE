@@ -77,8 +77,8 @@ export default function LandingPage() {
               { step: '02', title: 'Visualize & Preview', desc: 'Inspect the generated React Flow architecture and browse every source file.' },
               { step: '03', title: 'Export & Run', desc: 'Download the ZIP, install dependencies, and start your full-stack app.' },
             ].map((item) => (
-              <div key={item.step} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-6">
-                <span className="text-xs font-mono text-blue-500 font-semibold">{item.step}</span>
+              <div key={item.step} className="glass-card rounded-xl p-6">
+                <span className="text-xs font-mono text-orange-600 font-semibold">{item.step}</span>
                 <h3 className="text-lg font-semibold mt-2">{item.title}</h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">{item.desc}</p>
               </div>
@@ -92,8 +92,8 @@ export default function LandingPage() {
             {features.map((f) => {
               const Icon = f.icon;
               return (
-                <div key={f.title} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-6 hover:border-blue-500/40 transition">
-                  <div className="w-10 h-10 rounded-lg bg-blue-600/10 text-blue-500 flex items-center justify-center mb-4">
+                <div key={f.title} className="glass-card rounded-xl p-6 hover:border-orange-300 transition">
+                  <div className="w-10 h-10 rounded-lg bg-orange-500/15 text-orange-600 flex items-center justify-center mb-4">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="font-semibold text-base">{f.title}</h3>

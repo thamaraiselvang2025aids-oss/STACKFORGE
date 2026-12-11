@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -5,13 +6,11 @@ import {
   GitBranch,
   Code2,
   Download,
-  Layers,
   LogOut,
-  Sun,
-  Moon,
+  Menu,
+  X,
 } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore';
-import { useThemeStore } from '../store/useThemeStore';
 
 const navItems = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -25,27 +24,45 @@ export default function AppLayout({ children }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { user, logout } = useAuthStore();
-  const { dark, toggle } = useThemeStore();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row">
-      <aside className="w-full md:w-64 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] flex flex-col justify-between">
+    <div className="min-h-screen bg-[#FFFDF9] text-slate-900 flex flex-col md:flex-row">
+      {/* Mobile Header */}
+      <div className="md:hidden sticky top-0 z-40 h-14 px-4 flex items-center justify-between bg-amber-50/85 backdrop-blur-md border-b border-orange-200/80">
+        <Link to="/dashboard" className="flex items-center gap-2 font-semibold text-base">
+          <img src="/123.png" alt="StackForge" className="w-7 h-7 rounded-lg object-contain" />
+          <span>StackForge</span>
+        </Link>
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="p-2 rounded-lg text-slate-700 hover:bg-orange-100/70 transition"
+          aria-label="Toggle navigation"
+        >
+          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </div>
+
+      {/* Sidebar */}
+      <aside
+        className={`${
+          mobileOpen ? 'block' : 'hidden'
+        } md:flex md:sticky md:top-0 md:h-screen md:w-64 shrink-0 flex-col justify-between bg-gradient-to-b from-amber-50/90 via-orange-50/80 to-yellow-50/90 backdrop-blur-md border-b md:border-b-0 md:border-r border-orange-200/80 z-30`}
+      >
         <div>
-          <div className="h-16 px-5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+          <div className="hidden md:flex h-16 px-5 items-center border-b border-orange-200/70">
             <Link to="/dashboard" className="flex items-center gap-2.5 font-semibold text-base">
               <img src="/123.png" alt="StackForge" className="w-7 h-7 rounded-lg object-contain" />
               <span>StackForge</span>
             </Link>
-            <button
-              onClick={toggle}
-              className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-              aria-label="Toggle theme"
-            >
-              {dark ? <Sun className="w-4 h-4 text-slate-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
-            </button>
           </div>
 
-          <nav className="p-3 space-y-1">
+          <nav className="p-3 space-y-1.5">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = pathname === item.to;
@@ -53,13 +70,14 @@ export default function AppLayout({ children }) {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
                     active
-                      ? 'bg-blue-600/15 text-blue-500 border border-blue-500/20'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60'
+                      ? 'bg-orange-500/15 text-orange-700 border border-orange-300/80 shadow-sm'
+                      : 'text-slate-700 hover:bg-orange-100/60'
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-4 h-4 shrink-0" />
                   {item.label}
                 </Link>
               );
@@ -67,17 +85,14 @@ export default function AppLayout({ children }) {
           </nav>
         </div>
 
-        <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div className="p-4 border-t border-orange-200/70 flex items-center justify-between gap-2">
           <div className="truncate">
-            <p className="text-sm font-medium truncate">{user?.name || 'Developer'}</p>
+            <p className="text-sm font-medium truncate text-slate-900">{user?.name || 'Developer'}</p>
             <p className="text-xs text-slate-500 truncate">{user?.email}</p>
           </div>
           <button
-            onClick={() => {
-              logout();
-              navigate('/');
-            }}
-            className="p-2 rounded-lg text-slate-500 hover:text-red-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            onClick={handleLogout}
+            className="p-2 rounded-lg text-slate-600 hover:text-red-600 hover:bg-orange-100/70 transition"
             title="Logout"
           >
             <LogOut className="w-4 h-4" />
@@ -85,7 +100,8 @@ export default function AppLayout({ children }) {
         </div>
       </aside>
 
-      <main className="flex-1 p-6 md:p-8 overflow-y-auto">{children}</main>
+      {/* Main Content */}
+      <main className="flex-1 min-w-0 p-6 md:p-8 overflow-y-auto">{children}</main>
     </div>
   );
 }

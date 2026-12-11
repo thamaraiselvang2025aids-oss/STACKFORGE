@@ -62,24 +62,24 @@ export default function DashboardPage() {
               setConfiguration(defaultConfiguration);
               navigate('/builder');
             }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-500 transition"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-500 text-white text-sm font-medium hover:bg-orange-600 transition shadow-sm"
           >
             <Plus className="w-4 h-4" /> Create New Project
           </button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-5">
-            <p className="text-xs font-medium text-slate-500 uppercase">Total Projects</p>
-            <p className="text-2xl font-bold mt-2">{projects.length}</p>
+          <div className="glass-card rounded-xl p-5">
+            <p className="text-xs font-medium text-slate-600 uppercase">Total Projects</p>
+            <p className="text-2xl font-bold mt-2 text-slate-900">{projects.length}</p>
           </div>
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-5">
-            <p className="text-xs font-medium text-slate-500 uppercase">Generated Architectures</p>
-            <p className="text-2xl font-bold mt-2">{projects.filter((p) => p.architecture?.nodes?.length).length}</p>
+          <div className="glass-card rounded-xl p-5">
+            <p className="text-xs font-medium text-slate-600 uppercase">Generated Architectures</p>
+            <p className="text-2xl font-bold mt-2 text-slate-900">{projects.filter((p) => p.architecture?.nodes?.length).length}</p>
           </div>
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-5">
-            <p className="text-xs font-medium text-slate-500 uppercase">Stack Target</p>
-            <p className="text-2xl font-bold mt-2 text-blue-500">MERN</p>
+          <div className="glass-card rounded-xl p-5">
+            <p className="text-xs font-medium text-slate-600 uppercase">Stack Target</p>
+            <p className="text-2xl font-bold mt-2 text-orange-600">MERN</p>
           </div>
         </div>
 
@@ -91,15 +91,15 @@ export default function DashboardPage() {
             {templates.map((tpl) => (
               <div
                 key={tpl.name}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-5 flex items-center justify-between"
+                className="glass-card rounded-xl p-5 flex items-center justify-between"
               >
                 <div>
-                  <h3 className="font-semibold">{tpl.name}</h3>
-                  <p className="text-sm text-slate-500 mt-1">{tpl.desc}</p>
+                  <h3 className="font-semibold text-slate-900">{tpl.name}</h3>
+                  <p className="text-sm text-slate-600 mt-1">{tpl.desc}</p>
                 </div>
                 <button
                   onClick={() => startFromTemplate(tpl)}
-                  className="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                  className="px-3.5 py-2 rounded-lg border border-orange-300 bg-white/70 text-orange-700 text-sm font-medium hover:bg-orange-100/70 transition"
                 >
                   Use
                 </button>
@@ -123,7 +123,7 @@ export default function DashboardPage() {
               {projects.map((p) => (
                 <div
                   key={p._id}
-                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-5 flex flex-col justify-between gap-4"
+                  className="glass-card rounded-xl p-5 flex flex-col justify-between gap-4"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">

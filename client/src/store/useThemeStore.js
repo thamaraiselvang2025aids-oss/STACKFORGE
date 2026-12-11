@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 export const useThemeStore = create((set) => ({
-  dark: localStorage.getItem('sf_theme') !== 'light',
+  dark: false,
   toggle: () =>
     set((state) => {
       const next = !state.dark;

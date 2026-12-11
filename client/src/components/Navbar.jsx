@@ -1,11 +1,9 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { Layers, Moon, Sun, LogOut } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore';
-import { useThemeStore } from '../store/useThemeStore';
 
 export default function Navbar() {
   const { user, logout } = useAuthStore();
-  const { dark, toggle } = useThemeStore();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -14,33 +12,25 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-[#0B0F19]/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-orange-200/80 bg-amber-50/80 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2.5 font-semibold text-lg tracking-tight">
+        <Link to="/" className="flex items-center gap-2.5 font-semibold text-lg tracking-tight text-slate-900">
           <img src="/123.png" alt="StackForge" className="w-8 h-8 rounded-lg object-contain" />
           <span>StackForge</span>
         </Link>
 
         <div className="flex items-center gap-3">
-          <button
-            onClick={toggle}
-            aria-label="Toggle theme"
-            className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-          >
-            {dark ? <Sun className="w-4 h-4 text-slate-300" /> : <Moon className="w-4 h-4 text-slate-700" />}
-          </button>
-
           {user ? (
             <>
               <Link
                 to="/dashboard"
-                className="px-3.5 py-2 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-500 transition"
+                className="px-4 py-2 rounded-lg text-sm font-medium bg-orange-500 text-white hover:bg-orange-600 transition shadow-sm"
               >
                 Dashboard
               </Link>
               <button
                 onClick={handleLogout}
-                className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                className="p-2 rounded-lg border border-orange-200 hover:bg-orange-100/70 transition text-slate-700"
                 title="Logout"
               >
                 <LogOut className="w-4 h-4" />
@@ -50,13 +40,13 @@ export default function Navbar() {
             <>
               <Link
                 to="/login"
-                className="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                className="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-orange-100/70 transition"
               >
                 Sign in
               </Link>
               <Link
                 to="/register"
-                className="px-3.5 py-2 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-500 transition"
+                className="px-4 py-2 rounded-lg text-sm font-medium bg-orange-500 text-white hover:bg-orange-600 transition shadow-sm"
               >
                 Get Started
               </Link>

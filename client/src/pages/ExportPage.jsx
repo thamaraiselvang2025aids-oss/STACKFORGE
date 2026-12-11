@@ -54,7 +54,7 @@ export default function ExportPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-6 space-y-4">
+        <div className="glass-card rounded-xl p-6 space-y-4">
           <h2 className="font-semibold">Project Summary</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
             <div>
@@ -76,7 +76,7 @@ export default function ExportPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-6 space-y-3">
+        <div className="glass-card rounded-xl p-6 space-y-3">
           <h2 className="font-semibold flex items-center gap-2">
             <Terminal className="w-4 h-4 text-blue-500" /> Installation Instructions
           </h2>

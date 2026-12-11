@@ -22,7 +22,7 @@ export default function RegisterPage() {
       <div className="flex-1 flex items-center justify-center px-4">
         <form
           onSubmit={handleSubmit}
-          className="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-8 space-y-5"
+          className="w-full max-w-md glass-card rounded-xl p-8 space-y-5"
         >
           <div>
             <h1 className="text-2xl font-bold">Create your account</h1>
