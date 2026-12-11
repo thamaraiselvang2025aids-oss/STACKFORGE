@@ -321,6 +321,53 @@ export default router;
     });
   }
 
+  if (cfg.fileUploads) {
+    files.push({
+      path: `${s}/src/routes/uploadRoutes.js`,
+      language: 'javascript',
+      content: `import { Router } from 'express';
+import multer from 'multer';
+${cfg.authEnabled ? "import { protect } from '../middleware/auth.js';" : ''}
+
+const upload = multer({ dest: 'uploads/' });
+const router = Router();
+${cfg.authEnabled ? 'router.use(protect);' : ''}
+
+router.post('/', upload.single('file'), (req, res) => {
+  if (!req.file) return res.status(400).json({ success: false, message: 'No file uploaded' });
+  res.status(201).json({ success: true, data: { filename: req.file.filename, originalname: req.file.originalname, size: req.file.size } });
+});
+
+export default router;
+`,
+    });
+  }
+
+  if (cfg.adminDashboard) {
+    files.push({
+      path: `${s}/src/routes/adminRoutes.js`,
+      language: 'javascript',
+      content: `import { Router } from 'express';
+import { protect${cfg.rbac ? ', authorize' : ''} } from '../middleware/auth.js';
+import { User } from '../models/User.js';
+
+const router = Router();
+router.use(protect${cfg.rbac ? ", authorize('admin')" : ''});
+
+router.get('/stats', async (_req, res, next) => {
+  try {
+    const totalUsers = await User.countDocuments();
+    res.json({ success: true, data: { totalUsers } });
+  } catch (err) {
+    next(err);
+  }
+});
+
+export default router;
+`,
+    });
+  }
+
   files.push({
     path: `${s}/src/app.js`,
     language: 'javascript',
@@ -331,6 +378,8 @@ import { errorHandler } from './middleware/errorHandler.js';
 ${cfg.logging ? "import { requestLogger } from './middleware/logger.js';" : ''}
 ${cfg.authEnabled ? "import authRoutes from './routes/authRoutes.js';" : ''}
 ${cfg.crud ? "import itemRoutes from './routes/itemRoutes.js';" : ''}
+${cfg.fileUploads ? "import uploadRoutes from './routes/uploadRoutes.js';" : ''}
+${cfg.adminDashboard ? "import adminRoutes from './routes/adminRoutes.js';" : ''}
 
 const app = express();
 app.use(helmet());
@@ -344,6 +393,8 @@ app.get('/api/health', (_req, res) => {
 
 ${cfg.authEnabled ? "app.use('/api/auth', authRoutes);" : ''}
 ${cfg.crud ? "app.use('/api/items', itemRoutes);" : ''}
+${cfg.fileUploads ? "app.use('/api/uploads', uploadRoutes);" : ''}
+${cfg.adminDashboard ? "app.use('/api/admin', adminRoutes);" : ''}
 
 app.use(errorHandler);
 export default app;

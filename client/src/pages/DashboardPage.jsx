@@ -145,12 +145,23 @@ export default function DashboardPage() {
                       ))}
                     </div>
                   </div>
-                  <button
-                    onClick={() => openProject(p)}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-500 hover:text-blue-400"
-                  >
-                    Open Architecture & Code <ArrowRight className="w-4 h-4" />
-                  </button>
+                  <div className="flex items-center justify-between pt-2">
+                    <button
+                      onClick={() => openProject(p)}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-violet-600 hover:text-violet-500"
+                    >
+                      Open Architecture & Code <ArrowRight className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => {
+                        setConfiguration(p.configuration);
+                        navigate('/builder');
+                      }}
+                      className="text-xs font-medium text-slate-600 hover:text-slate-900 px-2.5 py-1 rounded-lg border border-orange-200 bg-white/70"
+                    >
+                      Edit
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
