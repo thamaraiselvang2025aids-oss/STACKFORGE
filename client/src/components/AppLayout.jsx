@@ -73,8 +73,8 @@ export default function AppLayout({ children }) {
                   onClick={() => setMobileOpen(false)}
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
                     active
-                      ? 'bg-orange-500/15 text-orange-700 border border-orange-300/80 shadow-sm'
-                      : 'text-slate-700 hover:bg-orange-100/60'
+                      ? 'bg-gradient-to-r from-violet-500/15 to-sky-500/15 text-violet-700 border border-violet-300/80 shadow-[0_0_16px_-4px_rgba(139,92,246,0.35)]'
+                      : 'text-slate-700 hover:bg-sky-50/70'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />

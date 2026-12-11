@@ -62,7 +62,7 @@ export default function DashboardPage() {
               setConfiguration(defaultConfiguration);
               navigate('/builder');
             }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-500 text-white text-sm font-medium hover:bg-orange-600 transition shadow-sm"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium glow-btn"
           >
             <Plus className="w-4 h-4" /> Create New Project
           </button>

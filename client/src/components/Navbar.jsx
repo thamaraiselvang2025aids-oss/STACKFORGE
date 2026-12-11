@@ -24,7 +24,7 @@ export default function Navbar() {
             <>
               <Link
                 to="/dashboard"
-                className="px-4 py-2 rounded-lg text-sm font-medium bg-orange-500 text-white hover:bg-orange-600 transition shadow-sm"
+                className="px-4 py-2 rounded-lg text-sm font-medium glow-btn"
               >
                 Dashboard
               </Link>
@@ -46,7 +46,7 @@ export default function Navbar() {
               </Link>
               <Link
                 to="/register"
-                className="px-4 py-2 rounded-lg text-sm font-medium bg-orange-500 text-white hover:bg-orange-600 transition shadow-sm"
+                className="px-4 py-2 rounded-lg text-sm font-medium glow-btn"
               >
                 Get Started
               </Link>
