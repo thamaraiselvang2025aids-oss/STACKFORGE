@@ -33,9 +33,7 @@ export default function AppLayout({ children }) {
         <div>
           <div className="h-16 px-5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
             <Link to="/dashboard" className="flex items-center gap-2.5 font-semibold text-base">
-              <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center text-white">
-                <Layers className="w-4 h-4" />
-              </div>
+              <img src="/123.png" alt="StackForge" className="w-7 h-7 rounded-lg object-contain" />
               <span>StackForge</span>
             </Link>
             <button
